@@ -1,0 +1,12 @@
+{
+  "name": "Arun Chacko · Visual Designer & Developer",
+  "short_name": "Arun Chacko",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#15141a",
+  "background_color": "#faf9f6"
+}

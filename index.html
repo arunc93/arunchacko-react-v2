@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arun Chacko · Visual Designer & Developer</title>
+    <meta
+      name="description"
+      content="Arun Chacko is a visual designer and developer who creates videos, websites, apps and brands, and builds them in code. Selected work, experience and contact."
+    />
+    <meta name="author" content="Arun Chacko" />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0d12" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <!-- TODO(Arun): once the site has its final address, add
+         <link rel="canonical" href="https://your-domain/" /> and use that
+         address in og:url and the og:image link below. -->
+
+    <!-- Link previews on LinkedIn, WhatsApp, Slack and X -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Arun Chacko · Visual Designer & Developer" />
+    <meta
+      property="og:description"
+      content="Videos, websites, apps and brands, designed and built in code. Selected work, experience and contact."
+    />
+    <meta property="og:image" content="./og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="profile:first_name" content="Arun" />
+    <meta property="profile:last_name" content="Chacko" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Arun Chacko",
+        "jobTitle": "Visual Designer & Developer",
+        "knowsAbout": ["Visual design", "Brand design", "Motion design", "Video", "React", "Remotion"],
+        "sameAs": ["https://github.com/arunc93"]
+      }
+    </script>
+
+    <!-- Set the theme before first paint so there is no flash. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>This site needs JavaScript. You can still reach Arun on GitHub at github.com/arunc93.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

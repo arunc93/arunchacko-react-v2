@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# Arun Chacko · Portfolio and online résumé
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A one-page portfolio that works as a résumé: who Arun is, selected work as short case studies, experience, skills, about and contact. It also prints (or saves as PDF) as a clean one-column résumé.
 
-## Available Scripts
+Built with React 19 and Vite. No UI framework; plain CSS with design tokens.
 
-In the project directory, you can run:
+## Run it
 
-### `npm start`
+```bash
+npm install
+npm run dev        # local preview at http://localhost:5173
+npm test           # tests
+npm run build      # production build in dist/
+npm run preview    # serve the production build locally
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Edit the content
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Every word on the site lives in **`src/content/profile.js`**. You shouldn't need to touch any component to update the site.
 
-### `npm test`
+Gaps are written as `todo("hint")` or `todo("hint", "suggested wording")`. They show on the page as dashed amber markers, so nothing half-finished goes live by accident. To fill one, replace the whole `todo(...)` call with a plain string:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```js
+role: todo("Your job title at KPMG"),   // before
+role: "Senior Visual Designer",         // after
+```
 
-### `npm run build`
+See what's left at any time:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm run check:placeholders              # lists them
+npm run check:placeholders -- --strict  # fails if any are left (use before deploying)
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Other things you can set in `profile.js`:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **Project cover images:** add `image: importedImage` and `imageAlt: "..."` to a project. Without one, a designed typographic cover is shown.
+- **Portrait:** import a photo and set `profile.portrait`; it shows in the About card.
+- **Résumé PDF:** put the file in `public/` and set `profile.resumePdf` to its file name.
+- **Phone:** set `profile.phone` to show a call button.
 
-### `npm run eject`
+Also update `index.html` once the final address is known: add the canonical link and use the full address in `og:url` and `og:image` (a `TODO(Arun)` comment marks the spot).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+index.html                 page shell, SEO and link-preview tags, theme script
+public/                    favicon, share image (og-image.png), manifest
+src/content/profile.js     all site content
+src/components/            one component per section
+src/hooks/                 theme, active menu item, scroll reveal
+src/styles/global.css      design tokens, layout, dark theme, print résumé
+scripts/check-placeholders.mjs
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Deploy
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+`npm run build` writes a static site to `dist/`. Asset paths are relative, so it works on a custom domain or a GitHub Pages project path. Upload `dist/` to any static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
 
-## Learn More
+## Checks
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+GitHub Actions runs the tests and the build on every push and lists any placeholders left.
